@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Panduan Hosting Murah: Domain TLD + Cloudflare + STB Armbian + Google Antigravity</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Top Header -->
+  <header class="topbar">
+    <div class="topbar-left">
+      <button id="menuToggle" class="icon-btn mobile-only" aria-label="Buka menu navigasi">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+          <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+      </button>
+      <div class="brand">
+        <span class="brand-badge">AGY × STB</span>
+        <div class="brand-text">
+          <strong>Blueprint Hosting Rp15rb/Thn</strong>
+          <small>Domain Murah • Cloudflare • Armbian • Antigravity</small>
+        </div>
+      </div>
+    </div>
+
+    <div class="topbar-center">
+      <div class="search-box">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="11" cy="11" r="8"></circle>
+          <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+        </svg>
+        <input id="searchInput" type="search" placeholder="Cari langkah, perintah, error (mis. cloudflared, DTB, agy)..." />
+        <button id="clearSearchBtn" class="clear-search hidden" title="Bersihkan pencarian">&times;</button>
+      </div>
+    </div>
+
+    <div class="topbar-right">
+      <div class="mini-progress" title="Progres belajar manual Anda">
+        <span id="topProgressText">0%</span>
+        <div class="mini-progress-track">
+          <div id="topProgressFill" class="mini-progress-fill"></div>
+        </div>
+      </div>
+      <button id="themeToggle" class="icon-btn" title="Ganti Tema Gelap / Terang" aria-label="Ganti Tema">
+        <span id="themeIcon">☀️</span>
+      </button>
+    </div>
+  </header>
+
+  <div class="app-shell">
+    <!-- Sidebar Navigation -->
+    <aside id="sidebar" class="sidebar">
+      <div class="sidebar-card">
+        <div class="progress-header">
+          <span>Progres Praktik</span>
+          <strong id="sidebarProgressCount">0 / 0 Langkah</strong>
+        </div>
+        <div class="progress-track">
+          <div id="sidebarProgressFill" class="progress-fill"></div>
+        </div>
+        <div class="progress-actions">
+          <button id="resetProgressBtn" class="btn-ghost-sm">Reset Progres</button>
+        </div>
+      </div>
+
+      <nav class="nav-menu" aria-label="Navigasi Tutorial">
+        <div class="nav-group-title">Ringkasan & Alat Bantu</div>
+        <a href="#overview" class="nav-link active">1. Peta Arsitektur</a>
+        <a href="#calculator" class="nav-link">2. Kalkulator Biaya</a>
+        <a href="#generator" class="nav-link">3. Generator Config & Prompt</a>
+
+        <div class="nav-group-title">Panduan Manual Bertahap</div>
+        <div id="phaseNavList" class="phase-nav-list"></div>
+
+        <div class="nav-group-title">Referensi & Pemecahan Masalah</div>
+        <a href="#troubleshooting" class="nav-link">Troubleshooting Error</a>
+        <a href="#readiness" class="nav-link">Checklist Go-Live</a>
+      </nav>
+    </aside>
+
+    <div id="sidebarBackdrop" class="sidebar-backdrop hidden"></div>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      <!-- Section 1: Hero & Interactive Architecture -->
+      <section id="overview" class="section-block">
+        <div class="hero-card">
+          <div class="hero-pill">Panduan Lengkap & Interaktif • Offline-Ready</div>
+          <h1>Bangun Website &amp; App Murah dengan STB Bekas Armbian, Cloudflare, dan Google Antigravity</h1>
+          <p class="hero-desc">
+            Pelajari langkah demi langkah membangun infrastruktur hosting mandiri berbiaya super hemat di rumah.
+            STB TV bekas yang di-install <strong>Armbian Linux</strong> bertindak sebagai server,
+            <strong>Cloudflare Tunnel</strong> menembus jaringan WiFi/ISP rumahan (CGNAT) tanpa perlu IP Publik,
+            <strong>Domain TLD murah</strong> (<code>.my.id</code> / <code>.biz.id</code> / <code>.xyz</code>) memberi alamat profesional ber-HTTPS,
+            dan <strong>Google Antigravity</strong> menjadi orkestrator AI yang merancang, menulis kode, mengaudit, dan men-deploy semuanya.
+          </p>
+          <div class="hero-badges">
+            <span class="badge">💸 Domain mulai Rp12rb–Rp25rb/thn</span>
+            <span class="badge">🔌 Listrik STB hanya ~5–8 Watt</span>
+            <span class="badge">🛡️ SSL/HTTPS &amp; Anti-DDoS Gratis</span>
+            <span class="badge">🤖 Orkestrasi Terpusat via Antigravity</span>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h2>Arsitektur Sistem &amp; Peran Tiap Komponen</h2>
+              <p class="muted">Klik salah satu node di diagram bawah ini untuk melihat cara kerja, port, dan perannya.</p>
+            </div>
+          </div>
+
+          <div class="arch-diagram" id="archNodes" role="tablist" aria-label="Diagram Arsitektur">
+            <button class="arch-node active" data-node="user" type="button">
+              <div class="node-icon">🌐</div>
+              <div class="node-title">1. Pengunjung</div>
+              <div class="node-sub">Browser / HP</div>
+            </button>
+
+            <div class="arch-arrow">HTTPS (443) ➔</div>
+
+            <button class="arch-node" data-node="cloudflare" type="button">
+              <div class="node-icon">☁️</div>
+              <div class="node-title">2. Domain &amp; Cloudflare</div>
+              <div class="node-sub">DNS • SSL • WAF</div>
+            </button>
+
+            <div class="arch-arrow">Tunnel Terenkripsi ➔</div>
+
+            <button class="arch-node" data-node="tunnel" type="button">
+              <div class="node-icon">🚇</div>
+              <div class="node-title">3. Cloudflared</div>
+              <div class="node-sub">Bypass CGNAT</div>
+            </button>
+
+            <div class="arch-arrow">Localhost ➔</div>
+
+            <button class="arch-node" data-node="stb" type="button">
+              <div class="node-icon">📦</div>
+              <div class="node-title">4. STB Armbian</div>
+              <div class="node-sub">Nginx • App • DB</div>
+            </button>
+          </div>
+
+          <div class="arch-orchestrator-row">
+            <div class="orchestrator-connector">▲ SSH • Git • Rsync • Planning &amp; Deploy Automation ▲</div>
+            <button class="arch-node arch-node-wide" data-node="antigravity" type="button">
+              <div class="node-icon">🧠</div>
+              <div>
+                <div class="node-title">5. Google Antigravity (Orkestrator Utama)</div>
+                <div class="node-sub">Antigravity CLI (<code>agy</code>) / Antigravity IDE • Rules &amp; Skills (<code>.agents/</code>) • SSH Remote Deploy</div>
+              </div>
+            </button>
+          </div>
+
+          <div id="archDetail" class="arch-detail-box"></div>
+        </div>
+      </section>
+
+      <!-- Section 2: Cost Calculator -->
+      <section id="calculator" class="section-block">
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h2>Kalkulator Estimasi Biaya Hosting Mandiri</h2>
+              <p class="muted">Simulasikan total modal awal dan biaya operasional tahunan dibanding sewa VPS/Hosting komersial.</p>
+            </div>
+          </div>
+
+          <div class="calc-grid">
+            <div class="calc-controls">
+              <div class="form-group">
+                <label for="calcTld">Pilih Domain TLD Murah (per tahun)</label>
+                <select id="calcTld">
+                  <option value="15000">.my.id (~Rp15.000 / tahun - Termurah &amp; Stabil)</option>
+                  <option value="15000">.biz.id (~Rp15.000 / tahun - Cocok Bisnis/UMKM)</option>
+                  <option value="25000">.web.id (~Rp25.000 / tahun)</option>
+                  <option value="35000">.xyz (~Rp35.000 promo thn ke-1, renewal ~Rp200rb)</option>
+                  <option value="30000">.site / .online (~Rp30.000 promo thn ke-1)</option>
+                  <option value="165000">.com (~Rp165.000 / tahun)</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label for="calcStb">Perangkat STB Bekas (HG680P / B860H)</label>
+                <select id="calcStb">
+                  <option value="0">Sudah punya STB bekas nganggur (Rp0)</option>
+                  <option value="135000">Beli STB bekas kondisi siap pakai (~Rp135.000)</option>
+                  <option value="185000">Beli STB + adaptor + kabel LAN baru (~Rp185.000)</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label for="calcSd">Media Penyimpanan (MicroSD / Flashdisk)</label>
+                <select id="calcSd">
+                  <option value="0">Pakai eMMC internal STB / SD Card yang ada (Rp0)</option>
+                  <option value="55000">Beli MicroSD 32GB Class 10 A1 baru (~Rp55.000)</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label for="calcWatt">Daya Listrik STB (Watt) — nyala 24 jam/hari</label>
+                <div class="range-row">
+                  <input id="calcWatt" type="range" min="3" max="15" value="6" />
+                  <strong id="calcWattLabel">6 Watt</strong>
+                </div>
+                <small class="muted">Asumsi tarif PLN non-subsidi Rp1.445 / kWh</small>
+              </div>
+            </div>
+
+            <div class="calc-results">
+              <div class="stat-box">
+                <span class="stat-label">Modal Awal Perangkat (Sekali Beli)</span>
+                <strong class="stat-value" id="resCapex">Rp0</strong>
+              </div>
+              <div class="stat-box">
+                <span class="stat-label">Biaya Operasional per Tahun (Domain + Listrik)</span>
+                <strong class="stat-value accent" id="resOpexYear">Rp90.949</strong>
+              </div>
+              <div class="stat-box">
+                <span class="stat-label">Rata-rata Biaya per Bulan</span>
+                <strong class="stat-value" id="resPerMonth">Rp7.579 / bln</strong>
+              </div>
+              <div class="stat-box highlight">
+                <span class="stat-label">Cloudflare DNS + SSL + Tunnel + Google Antigravity</span>
+                <strong class="stat-value">Rp0 (Gratis!)</strong>
+              </div>
+              <div id="resComparison" class="calc-comparison"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 3: Config & Antigravity Prompt Generator -->
+      <section id="generator" class="section-block">
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h2>Generator Konfigurasi &amp; Master Prompt Google Antigravity</h2>
+              <p class="muted">Isi parameter infrastruktur Anda untuk menghasilkan file config STB, Cloudflared, Nginx, Rules, dan Prompt Orkestrasi siap pakai.</p>
+            </div>
+          </div>
+
+          <div class="gen-form">
+            <div class="form-group">
+              <label for="genDomain">Nama Domain Anda</label>
+              <input id="genDomain" type="text" value="tokoku.my.id" placeholder="mis. projekku.my.id" />
+            </div>
+            <div class="form-group">
+              <label for="genSubdomain">Subdomain Aplikasi</label>
+              <input id="genSubdomain" type="text" value="app" placeholder="mis. app atau @ untuk root" />
+            </div>
+            <div class="form-group">
+              <label for="genIp">IP Lokal STB di Router</label>
+              <input id="genIp" type="text" value="192.168.1.50" placeholder="192.168.1.50" />
+            </div>
+            <div class="form-group">
+              <label for="genUser">Username SSH STB</label>
+              <input id="genUser" type="text" value="deploy" placeholder="deploy / root" />
+            </div>
+            <div class="form-group">
+              <label for="genPort">Port Aplikasi Lokal</label>
+              <input id="genPort" type="number" value="3000" min="80" max="65535" />
+            </div>
+            <div class="form-group">
+              <label for="genStack">Jenis Website / App</label>
+              <select id="genStack">
+                <option value="static">Website Statis (HTML + CSS + JS)</option>
+                <option value="node">App Fullstack Ringan (Node.js + SQLite)</option>
+                <option value="python">API / Web App (Python FastAPI/Flask)</option>
+                <option value="docker">Containerized (Docker Compose ARM64)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="tabs-bar" role="tablist">
+            <button class="tab-btn active" data-tab="ssh" type="button">1. SSH Config</button>
+            <button class="tab-btn" data-tab="cloudflared" type="button">2. Cloudflared YAML</button>
+            <button class="tab-btn" data-tab="nginx" type="button">3. Nginx Config</button>
+            <button class="tab-btn" data-tab="agyrules" type="button">4. Antigravity Rules</button>
+            <button class="tab-btn" data-tab="agyprompt" type="button">5. Prompt Orkestrasi</button>
+          </div>
+
+          <div class="code-viewer">
+            <div class="code-viewer-top">
+              <span id="genFilePath" class="code-path">~/.ssh/config</span>
+              <button id="copyGenBtn" class="btn-copy" type="button">Salin Kode</button>
+            </div>
+            <pre><code id="genOutput"></code></pre>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 4: Step-by-Step Manual Tutorial -->
+      <section id="phases" class="section-block">
+        <div class="section-header-row">
+          <div>
+            <h2>Panduan Manual Bertahap (Fase 0 – Fase 7)</h2>
+            <p class="muted">Ikuti langkah secara berurutan. Centang kotak di setiap langkah untuk menyimpan progres belajar Anda.</p>
+          </div>
+          <div class="filter-controls">
+            <select id="statusFilter" aria-label="Filter status langkah">
+              <option value="all">Tampilkan: Semua Langkah</option>
+              <option value="todo">Belum Selesai</option>
+              <option value="done">Sudah Selesai</option>
+            </select>
+            <button id="expandAllBtn" class="btn-outline" type="button">Buka Semua</button>
+            <button id="collapseAllBtn" class="btn-outline" type="button">Tutup Semua</button>
+          </div>
+        </div>
+
+        <div id="searchSummary" class="search-summary hidden"></div>
+        <div id="phasesContainer" class="phases-container"></div>
+      </section>
+
+      <!-- Section 5: Troubleshooting -->
+      <section id="troubleshooting" class="section-block">
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h2>Troubleshooting Masalah Umum di Lapangan</h2>
+              <p class="muted">Klik masalah yang muncul untuk melihat penyebab dan langkah perbaikannya.</p>
+            </div>
+          </div>
+          <div id="faqContainer" class="faq-list"></div>
+        </div>
+      </section>
+
+      <!-- Section 6: Readiness Checklist -->
+      <section id="readiness" class="section-block">
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h2>Checklist Akhir Sebelum Go-Live</h2>
+              <p class="muted">Pastikan semua poin penting ini berstatus hijau sebelum aplikasi dibuka ke publik.</p>
+            </div>
+          </div>
+          <div id="readinessList" class="readiness-list"></div>
+        </div>
+      </section>
+
+      <footer class="footer">
+        <p>Tutorial Interaktif: Hosting Murah (Domain TLD + Cloudflare + STB Armbian + Google Antigravity) • Disimpan di folder Download HP Anda &amp; berjalan 100% lokal.</p>
+      </footer>
+    </main>
+  </div>
+
+  <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+  <script src="app.js"></script>
+</body>
+</html>
